@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muaz's Merchfinder</title>
+  <meta name="description" content="Muaz's Merchfinder — discover vinyls, clothes, accessories, toys, and bags from iconic artists across external stores, spot live discounts, and pay directly for supported drops." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="alternate icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2339FF14'/%3E%3Cstop offset='100%25' stop-color='%2300B4FF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%23120608' stroke='url(%23g)' stroke-width='3'/%3E%3Cg transform='translate(32,32)'%3E%3Cpath d='M-2-19C9-19 17-11 18-1 15-7 9-11 2-11-4-11-9-7-11-2-12-10-8-18-2-19Z' fill='%2339FF14'/%3E%3Ccircle cx='-13' cy='-9' r='3.4' fill='%2339FF14'/%3E%3Cpath d='M17 8C12 18 1 21-8 16-1 16 5 12 8 6 11 1 10-6 7-10 14-6 20 1 17 8Z' fill='%2300D4FF'/%3E%3Ccircle cx='14' cy='-6' r='3.4' fill='%2300D4FF'/%3E%3Cpath d='M-16 11C-20 1-16-10-7-15-12-10-13-3-9 3-6 8 0 11 6 10 0 15-10 17-16 11Z' fill='%232979FF'/%3E%3Ccircle cx='-1' cy='15.5' r='3.4' fill='%2376FF03'/%3E%3Ccircle cx='0' cy='0' r='2.5' fill='%2300E5FF'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top live announcement bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <div class="announcement-left">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span><strong id="announceDealsCount">0</strong> live discounted drops across <strong>8 artists</strong> — sourced across the web</span>
+      </div>
+      <div class="announcement-right">
+        <span class="announce-tip">Code <button type="button" class="promo-copy-chip" id="copyPromoBtn" title="Copy demo promo code">LILAC10</button> for 10% off Direct Pay</span>
+        <span class="announce-sep" aria-hidden="true">•</span>
+        <button type="button" class="link-quiet" id="currencyToggle" title="Switch display currency">USD ($)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brandHome" aria-label="Muaz's Merchfinder Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="navGradA" x1="10%" y1="10%" x2="90%" y2="90%">
+                <stop offset="0%" stop-color="#39FF14"/>
+                <stop offset="48%" stop-color="#00FFA3"/>
+                <stop offset="100%" stop-color="#00B4FF"/>
+              </linearGradient>
+              <linearGradient id="navGradB" x1="90%" y1="10%" x2="10%" y2="90%">
+                <stop offset="0%" stop-color="#2979FF"/>
+                <stop offset="50%" stop-color="#00E5FF"/>
+                <stop offset="100%" stop-color="#76FF03"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="#130608" stroke="url(#navGradA)" stroke-width="2.6"/>
+            <path d="M16 49 C12 36, 15 17, 32 13 C49 17, 52 36, 48 49" fill="none" stroke="rgba(200,162,200,0.18)" stroke-width="1.2"/>
+            <g transform="translate(32,32)">
+              <path d="M -2 -19 C 9 -19, 17 -11, 18 -1 C 15 -7, 9 -11, 2 -11 C -4 -11, -9 -7, -11 -2 C -12 -10, -8 -18, -2 -19 Z" fill="url(#navGradA)"/>
+              <circle cx="-13" cy="-9" r="3.4" fill="#39FF14" stroke="#130608" stroke-width="1.8"/>
+              <path d="M 17 8 C 12 18, 1 21, -8 16 C -1 16, 5 12, 8 6 C 11 1, 10 -6, 7 -10 C 14 -6, 20 1, 17 8 Z" fill="url(#navGradB)"/>
+              <circle cx="14" cy="-6" r="3.4" fill="#00D4FF" stroke="#130608" stroke-width="1.8"/>
+              <path d="M -16 11 C -20 1, -16 -10, -7 -15 C -12 -10, -13 -3, -9 3 C -6 8, 0 11, 6 10 C 0 15, -10 17, -16 11 Z" fill="#2979FF"/>
+              <path d="M -15 9 C -18 2, -16 -6, -10 -12 C -12 -7, -11 -1, -7 4 C -4 8, 1 10, 5 10 C 0 14, -9 15, -15 9 Z" fill="url(#navGradA)" opacity="0.55"/>
+              <circle cx="-1" cy="15.5" r="3.4" fill="#76FF03" stroke="#130608" stroke-width="1.8"/>
+              <path d="M -5.5 0 C -5.5 -4.5, -1 -6.5, 3 -4.5 C 5.5 -3, 6 0.5, 4 3.5 C 1.8 6.5, -3.5 6.2, -5.2 2.8" fill="none" stroke="url(#navGradA)" stroke-width="2.1" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="2.2" fill="#00E5FF"/>
+            </g>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-owner">Muaz's</span>
+          <span class="brand-name">Merchfinder</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <button type="button" class="nav-pill active" data-nav="discover">Discover</button>
+        <button type="button" class="nav-pill" data-nav="deals">
+          Deals <span class="nav-badge lime" id="navDealsBadge">0</span>
+        </button>
+        <button type="button" class="nav-pill" data-nav="direct">
+          Direct Pay <span class="nav-badge lilac" id="navDirectBadge">0</span>
+        </button>
+        <button type="button" class="nav-pill" data-nav="artists">Artists</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-search-wrap">
+          <svg class="search-icon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="9" cy="9" r="6"/>
+            <path d="M14 14l4 4" stroke-linecap="round"/>
+          </svg>
+          <input type="search" id="globalSearch" class="header-search" placeholder="Search artist, vinyl, tee..." aria-label="Search merch" />
+        </div>
+        <button type="button" class="icon-btn" id="ordersBtn" title="View Direct Pay order history" aria-label="Order history">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+            <rect x="9" y="3" width="6" height="4" rx="1"/>
+            <path d="M9 12h6M9 16h4" stroke-linecap="round"/>
+          </svg>
+          <span class="mini-count hidden" id="ordersCountBadge">0</span>
+        </button>
+        <button type="button" class="cart-btn" id="cartToggleBtn" aria-label="Open Direct Pay bag">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M6 7h12l1 12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L6 7z"/>
+            <path d="M9 7V6a3 3 0 1 1 6 0v1"/>
+          </svg>
+          <span class="cart-label">Bag</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Showcase -->
+    <section class="hero-section">
+      <div class="hero-glow hero-glow-cosmos" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-lilac" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="eyebrow-tag">
+              <span class="dot-lime"></span>
+              Curated Music Merch Index
+            </span>
+            <span class="eyebrow-sub">External stores + Instant Direct Pay</span>
+          </div>
+          <h1 class="hero-title">
+            Find rare <span class="serif-italic">vinyls, tees</span> &amp; collectibles in one place.
+          </h1>
+          <p class="hero-desc">
+            Every drop inside <strong>Muaz's Merchfinder</strong> comes from trusted music stores across the web. Redirect straight to the merchant, catch live discounts, or check out instantly on supported <em>Direct Pay</em> items.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" id="heroDealsBtn">
+              Explore Discounts
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" class="btn btn-secondary" id="heroDirectBtn">
+              <span class="bolt-inline" aria-hidden="true">⚡</span> Direct Pay Drops
+            </button>
+          </div>
+          <div class="hero-stats" aria-label="Catalog highlights">
+            <div class="stat-item">
+              <span class="stat-value">8</span>
+              <span class="stat-label">Featured Artists</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-value" id="statTotalItems">28</span>
+              <span class="stat-label">Curated Drops</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-value lime-text" id="statSaleItems">0</span>
+              <span class="stat-label">On Discount</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-value lilac-text" id="statDirectItems">0</span>
+              <span class="stat-label">Direct Pay</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Spotlight Drop Card -->
+        <div class="hero-spotlight" aria-label="Featured drop spotlight">
+          <div class="spotlight-card" id="spotlightCard">
+            <!-- Rendered by app.js -->
+          </div>
+          <div class="spotlight-controls">
+            <button type="button" class="spot-arrow" id="spotPrev" aria-label="Previous featured drop">←</button>
+            <div class="spot-dots" id="spotDots" role="tablist" aria-label="Spotlight slides"></div>
+            <button type="button" class="spot-arrow" id="spotNext" aria-label="Next featured drop">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Artists Rail -->
+    <section class="artists-section" id="artistsSection">
+      <div class="container">
+        <div class="section-head-compact">
+          <h2 class="section-kicker">Browse by Artist</h2>
+          <span class="section-meta" id="artistSectionMeta">Click any artist to filter merch &amp; visit their official store</span>
+        </div>
+        <div class="artist-rail" id="artistRail" role="tablist" aria-label="Filter by artist">
+          <!-- Rendered by app.js -->
+        </div>
+        <div class="artist-banner hidden" id="artistBanner">
+          <!-- Shown when a single artist is selected -->
+        </div>
+      </div>
+    </section>
+
+    <!-- On Discount Spotlight Band -->
+    <section class="deals-band" id="dealsBand">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">
+              <span class="dot-lime"></span>
+              LIVE MARKDOWNS
+            </div>
+            <h2 class="section-title">Current Discounts</h2>
+          </div>
+          <div class="section-header-right">
+            <span class="savings-pill" id="maxDiscountPill">Up to 35% off</span>
+            <button type="button" class="btn btn-ghost" id="viewAllDealsBtn">View all deals →</button>
+          </div>
+        </div>
+        <div class="deals-scroller" id="dealsScroller">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Merch Catalog & Filters -->
+    <section class="catalog-section" id="catalogSection">
+      <div class="container">
+        <div class="catalog-header">
+          <div>
+            <h2 class="section-title" id="catalogHeading">All Merch Drops</h2>
+            <p class="catalog-subtitle" id="catalogSubtitle">Sourced from official artist stores &amp; independent record shops worldwide.</p>
+          </div>
+          <div class="fulfillment-legend">
+            <span class="legend-item">
+              <span class="legend-dot direct"></span> Direct Pay supported
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot external"></span> External store redirect
+            </span>
+          </div>
+        </div>
+
+        <!-- Sticky Filter Toolbar -->
+        <div class="filter-toolbar" id="filterToolbar">
+          <div class="category-chips" id="categoryChips" role="group" aria-label="Filter by category">
+            <!-- Rendered by app.js -->
+          </div>
+          <div class="filter-controls-right">
+            <div class="segmented-control" id="modeFilter" role="group" aria-label="Filter by fulfillment">
+              <button type="button" class="seg-btn active" data-mode="all">All</button>
+              <button type="button" class="seg-btn" data-mode="sale">On Sale</button>
+              <button type="button" class="seg-btn" data-mode="direct">Direct Pay</button>
+              <button type="button" class="seg-btn" data-mode="external">External</button>
+            </div>
+            <label class="sort-wrap" for="sortSelect">
+              <span class="sr-only">Sort items</span>
+              <select id="sortSelect" class="sort-select">
+                <option value="featured">Sort: Featured</option>
+                <option value="discount">Biggest Discount</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="artist">Artist A–Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Active Filter Summary -->
+        <div class="active-filters hidden" id="activeFilters"></div>
+
+        <!-- Results Count -->
+        <div class="results-bar">
+          <span id="resultsCount">Showing 0 items</span>
+          <button type="button" class="link-quiet hidden" id="clearAllFiltersBtn">Reset filters</button>
+        </div>
+
+        <!-- Merch Card Grid -->
+        <div class="merch-grid" id="merchGrid">
+          <!-- Rendered by app.js -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="emptyState">
+          <div class="empty-icon">◈</div>
+          <h3>No merch matched those filters</h3>
+          <p>Try clearing your search or switching back to all categories and artists.</p>
+          <button type="button" class="btn btn-secondary" id="emptyResetBtn">Show All Merch</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- How Merchfinder Works strip -->
+    <section class="how-section">
+      <div class="container">
+        <div class="how-grid">
+          <div class="how-card">
+            <span class="how-num">01</span>
+            <h3>Curated from external stores</h3>
+            <p>Browse vinyl pressings, hoodies, totes, pins, and collectible toys pulled from official stores and indie shops.</p>
+          </div>
+          <div class="how-card">
+            <span class="how-num">02</span>
+            <h3>Redirect straight to the source</h3>
+            <p>Every item includes a transparent store preview showing where you're heading before opening the merchant tab.</p>
+          </div>
+          <div class="how-card how-card-accent">
+            <span class="how-num lime-text">03</span>
+            <h3>Merchfinder Direct Pay</h3>
+            <p>Skip juggling ten checkouts. Items marked with <strong>Direct Pay</strong> can be bought right inside Muaz's Merchfinder.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-lockup-footer">
+          <img src="favicon.svg" alt="Muaz's Merchfinder emblem" width="32" height="32" class="footer-logo-img" />
+          <span class="brand-text">
+            <span class="brand-owner">Muaz's</span>
+            <span class="brand-name">Merchfinder</span>
+          </span>
+        </div>
+        <p class="footer-note">
+          Independent music merch discovery showcase. Prices, discounts, and Direct Pay checkout are simulated for demo purposes; external links point to real official artist stores and music retailers.
+        </p>
+        <div class="palette-swatches" aria-label="Color palette">
+          <span class="swatch-chip"><i style="background:#58111A"></i> Chocolate Cosmos <em>Primary</em></span>
+          <span class="swatch-chip"><i style="background:#C8A2C8"></i> Lilac <em>Secondary</em></span>
+          <span class="swatch-chip"><i style="background:#9EFF00"></i> Neon Lime <em>Tertiary</em></span>
+        </div>
+      </div>
+      <div class="footer-links-col">
+        <h4>Artists</h4>
+        <ul id="footerArtistLinks"></ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Quick Views</h4>
+        <ul>
+          <li><button type="button" class="footer-link-btn" data-footer-nav="deals">Current Discounts</button></li>
+          <li><button type="button" class="footer-link-btn" data-footer-nav="direct">Direct Pay Items</button></li>
+          <li><button type="button" class="footer-link-btn" data-footer-cat="vinyl">Vinyl Records</button></li>
+          <li><button type="button" class="footer-link-btn" data-footer-cat="clothes">Clothes &amp; Apparel</button></li>
+          <li><button type="button" class="footer-link-btn" data-footer-cat="toys">Toys &amp; Collectibles</button></li>
+          <li><button type="button" class="footer-link-btn" data-footer-cat="bags">Bags &amp; Totes</button></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Preferences</h4>
+        <div class="pref-toggle">
+          <label class="switch-row">
+            <input type="checkbox" id="skipRedirectPref" />
+            <span>Skip external redirect preview</span>
+          </label>
+          <p class="pref-help">When off, clicking an external store shows the destination URL before redirecting.</p>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Muaz's Merchfinder</span>
+      <span>Built for vinyl heads, crate diggers &amp; merch collectors</span>
+    </div>
+  </footer>
+
+  <!-- Product Quick-View Modal -->
+  <div class="modal-backdrop hidden" id="productModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="modal-shell product-modal">
+      <button type="button" class="modal-close" id="closeProductModal" aria-label="Close modal">✕</button>
+      <div class="pm-body" id="productModalContent"></div>
+    </div>
+  </div>
+
+  <!-- External Store Redirect Modal -->
+  <div class="modal-backdrop hidden" id="redirectModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="rmTitle">
+    <div class="modal-shell redirect-modal">
+      <button type="button" class="modal-close" id="closeRedirectModal" aria-label="Close redirect modal">✕</button>
+      <div id="redirectModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Direct Pay Cart Drawer -->
+  <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Direct Pay Shopping Bag" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <span class="drawer-eyebrow"><span class="dot-lime"></span> MERCHFINDER DIRECT PAY</span>
+        <h2>Your Bag <span class="drawer-count" id="drawerItemCount">(0)</span></h2>
+      </div>
+      <button type="button" class="modal-close" id="closeCartBtn" aria-label="Close bag">✕</button>
+    </div>
+    <div class="drawer-shipping-bar" id="drawerShippingBar"></div>
+    <div class="drawer-items" id="drawerItems"></div>
+    <div class="drawer-footer" id="drawerFooter"></div>
+  </aside>
+
+  <!-- Direct Pay Checkout Modal -->
+  <div class="modal-backdrop hidden" id="checkoutModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+    <div class="modal-shell checkout-modal">
+      <button type="button" class="modal-close" id="closeCheckoutModal" aria-label="Close checkout">✕</button>
+      <div id="checkoutModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Order History Modal -->
+  <div class="modal-backdrop hidden" id="ordersModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="omTitle">
+    <div class="modal-shell orders-modal">
+      <button type="button" class="modal-close" id="closeOrdersModal" aria-label="Close order history">✕</button>
+      <div id="ordersModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
+  <script src="artwork.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

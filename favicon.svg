@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Muaz's Merchfinder logo">
+  <defs>
+    <linearGradient id="neonGreenBlue" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#39FF14"/>
+      <stop offset="48%" stop-color="#00FFA3"/>
+      <stop offset="100%" stop-color="#00B4FF"/>
+    </linearGradient>
+    <linearGradient id="blueGreen" x1="90%" y1="10%" x2="10%" y2="90%">
+      <stop offset="0%" stop-color="#2979FF"/>
+      <stop offset="50%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#76FF03"/>
+    </linearGradient>
+    <radialGradient id="badgeBg" cx="50%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#2B0E14"/>
+      <stop offset="100%" stop-color="#0E0507"/>
+    </radialGradient>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="1.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- AO3-inspired bold badge frame -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#badgeBg)" stroke="url(#neonGreenBlue)" stroke-width="2.5"/>
+
+  <!-- Subtle inner AO3-style keystone arch highlight -->
+  <path d="M16 49 C12 36, 15 17, 32 13 C49 17, 52 36, 48 49" fill="none" stroke="rgba(200,162,200,0.16)" stroke-width="1.2"/>
+
+  <!-- Ubuntu-style 3-arm spiral vortex with AO3-like sweeping tapered weight -->
+  <g filter="url(#softGlow)" transform="translate(32,32)">
+    <!-- Arm 1 (Top-Left sweeping spiral arc) -->
+    <path d="M -2 -19
+             C 9 -19, 17 -11, 18 -1
+             C 15 -7, 9 -11, 2 -11
+             C -4 -11, -9 -7, -11 -2
+             C -12 -10, -8 -18, -2 -19 Z"
+          fill="url(#neonGreenBlue)"/>
+    <circle cx="-13" cy="-9" r="3.4" fill="#39FF14" stroke="#0E0507" stroke-width="1.8"/>
+
+    <!-- Arm 2 (Right-Bottom sweeping spiral arc) -->
+    <path d="M 17 8
+             C 12 18, 1 21, -8 16
+             C -1 16, 5 12, 8 6
+             C 11 1, 10 -6, 7 -10
+             C 14 -6, 20 1, 17 8 Z"
+          fill="url(#blueGreen)"/>
+    <circle cx="14" cy="-6" r="3.4" fill="#00D4FF" stroke="#0E0507" stroke-width="1.8"/>
+
+    <!-- Arm 3 (Left-Bottom sweeping spiral arc) -->
+    <path d="M -16 11
+             C -20 1, -16 -10, -7 -15
+             C -12 -10, -13 -3, -9 3
+             C -6 8, 0 11, 6 10
+             C 0 15, -10 17, -16 11 Z"
+          fill="#2979FF"/>
+    <path d="M -15 9 C -18 2, -16 -6, -10 -12 C -12 -7, -11 -1, -7 4 C -4 8, 1 10, 5 10 C 0 14, -9 15, -15 9 Z"
+          fill="url(#neonGreenBlue)" opacity="0.55"/>
+    <circle cx="-1" cy="15.5" r="3.4" fill="#76FF03" stroke="#0E0507" stroke-width="1.8"/>
+
+    <!-- Inner AO3-inspired curved swirl aperture -->
+    <path d="M -5.5 0 C -5.5 -4.5, -1 -6.5, 3 -4.5 C 5.5 -3, 6 0.5, 4 3.5 C 1.8 6.5, -3.5 6.2, -5.2 2.8"
+          fill="none" stroke="url(#neonGreenBlue)" stroke-width="2.1" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="2.2" fill="#00E5FF"/>
+  </g>
+</svg>
